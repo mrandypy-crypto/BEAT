@@ -1,0 +1,6 @@
+# Versions used for the paper (Python 3.11, CUDA 13.0, one NVIDIA RTX 4090)
+torch==2.13.0
+numpy==2.4.6
+scipy==1.17.1
+pyyaml==6.0.3
+fvcore==0.1.5.post20221221

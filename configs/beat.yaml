@@ -1,0 +1,48 @@
+# BEAT configuration used for all results in the paper (Protocols 1 and 2).
+data:
+  data_root: /path/to/data_RFcardi        # directory containing obj<k>_<session>_* folders
+  batch_size: 16
+  num_workers: 4
+  aug_snr: 15                             # Gaussian input noise (dB); 100 = off
+  hr_warp: [0.8, 2.0]                     # time-stretch factor range
+  hr_warp_p: 0.5
+  t_mask:                                 # T-Mask (Sect. 3.4)
+    time_mask_w: 24                       # max width of a time band (frames, of 120)
+    n_time: 3
+    freq_mask_w: 18                       # max width of a frequency band (bins, of 71)
+    n_freq: 3
+    n_chan: 2                             # channels zeroed (of 10)
+    p: 0.6
+model:
+  backbone:                               # ResNet-34 + FPN
+    embed_dim: 256
+    depth: 34
+    fpn_channels: 256
+    in_chans: 10
+    stem_time_stride: 2
+  decoder:                                # beat-kernel decoder (Eq. 2)
+    n_basis: 4                            # K kernels
+    beat_len: 201                         # kernel length (samples)
+    residual: true
+    lam_res: 0.3
+  hrp_bins: 260                           # mean R-R classes in 5-ms steps
+training:
+  epochs: 120
+  lr: 0.0002
+  weight_decay: 0.0001
+  warmup_epochs: 5                        # then cosine decay, stepped per iteration
+  ema_decay: 0.999                        # evaluation uses the EMA weights
+  grad_clip: 1.0
+  cond_dropout_p: 0.1                     # c replaced by a learned placeholder
+  early_stop_patience: 12                 # on validation (1 - PCC) + NMSE
+  early_stop_min_delta: 0.001
+  lambda_base: 2.0
+  base_w_shape: 1.0
+  base_w_nmse: 1.0
+  lambda_anchor: 1.0
+  anchor_pos_weight: 50.0
+  lambda_hrp: 0.2
+  lambda_xsa: 0.3
+  xsa_bin_width: 4                        # samples = 20 ms of mean R-R interval
+  xsa_temperature: 0.1
+  log_every: 20
