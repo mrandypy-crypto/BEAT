@@ -1,0 +1,9 @@
+runs/
+results/
+weights/
+*.pt
+__pycache__/
+.pytest_cache/
+dist/
+data/
+.idea/
